@@ -4,17 +4,19 @@ TF-Coop links public regulatory evidence to factorial perturbation analysis, equ
 
 ## Reproduce the case study
 
-Use Python 3.11–3.14 on macOS or Linux.
+Run these commands from the source checkout or extracted release archive. The MVP was verified with Python 3.11 on Apple Silicon and with Python 3.11 and 3.13 on Ubuntu. Installation requires access to PyPI or a package mirror.
 
 ```sh
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
-tf-coop demo
-streamlit run app.py
+python -m pip install -c constraints-ci.txt -e '.[dev]'
+tf-coop demo --output /tmp/tfcoop-demo
+python -m streamlit run app.py --server.headless true
 ```
 
-The demo writes the case study report, SQLite claims, graph, three synthetic CSVs, hypothesis comparisons, experiment priorities and benchmark metrics to `artifacts/`. It requires no API key or network access after dependencies are installed.
+Open the dashboard at `http://127.0.0.1:8501`. Stop it with Ctrl+C. The CLI writes the case study report, SQLite claims, graph, three synthetic CSVs, hypotheses, experiment priorities and benchmark metrics to the selected directory. The offline demo and dashboard example data require no API key or network access after installation.
+
+The constraints pin the direct dependencies used in CI. See [development status](DEVELOPMENT_STATUS.md) for the tested environments, release checks, and current validation limits.
 
 To search public literature, fetch a reference promoter and scan default or chosen matrix profiles, run:
 
