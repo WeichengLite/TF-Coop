@@ -1,12 +1,11 @@
-import pytest
+from pathlib import Path
 
-pytest.importorskip("plotly")
-pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest
 
 
 def test_dashboard_pages():
-    app = AppTest.from_file("app.py", default_timeout=25).run()
+    app_path = Path(__file__).resolve().parents[1] / "app.py"
+    app = AppTest.from_file(str(app_path), default_timeout=25).run()
     assert not app.exception
     pages = app.sidebar.radio[0].options
     for page in pages:
