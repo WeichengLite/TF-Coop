@@ -1,0 +1,1 @@
+{"gene":"CXCL8","aliases":["IL8","IL-8"],"factors":["RELA","HIF1A","JUN","CEBPB","TCF7L2","SNAI1","CTNNB1"],"upstream":2000,"downstream":500,"matrices":{"RELA":"MA0107.1","HIF1A":"MA0259.1","JUN":"MA0488.2","CEBPB":"MA0466.1"}}

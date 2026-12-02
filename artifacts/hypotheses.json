@@ -1,0 +1,68 @@
+[
+  {
+    "id": "H1",
+    "mechanism": "RELA drives baseline transcription",
+    "support": "PMID:8207232 supports RELA transactivation.",
+    "contrary": "PMID:8999951 found an inducible contribution in its promoter assay.",
+    "alternative": "AP-1 and C/EBP could maintain basal activity.",
+    "missing": "Nascent RNA after RELA perturbation under baseline conditions.",
+    "directional_prediction": "Baseline nascent RNA decreases after verified RELA suppression.",
+    "falsification_test": "Test whether baseline nascent RNA is unchanged after RELA suppression.",
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "id": "H2",
+    "mechanism": "HIF1A preferentially drives hypoxic induction",
+    "support": "PMID:29881400 and PMID:34975472 support HIF1A-dependent CXCL8 abundance in tested hypoxic cell contexts.",
+    "contrary": "No curated contrary result.",
+    "alternative": "Stress signaling could account for the effect.",
+    "missing": "Matched oxygen-by-HIF1A perturbation with verified activity.",
+    "directional_prediction": "HIF1A suppression has a larger effect in hypoxia.",
+    "falsification_test": "Compare the HIF1A perturbation effect across oxygen conditions.",
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "id": "H3",
+    "mechanism": "RELA and HIF1A interact under stress",
+    "support": "PMID:8207232 establishes precedent for a different partner.",
+    "contrary": "No curated joint occupancy or factorial evidence for this pair.",
+    "alternative": "Downstream transcriptional synergy, serial signaling or independent activation.",
+    "missing": "Matched occupancy and nascent RNA under factorial perturbation.",
+    "directional_prediction": "A nonzero expression interaction; interdependent occupancy if binding is cooperative.",
+    "falsification_test": "Estimate expression and occupancy interactions separately.",
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "id": "H4",
+    "mechanism": "β-catenin activity modifies the RELA effect",
+    "support": "No curated source in this case study.",
+    "contrary": "No curated contrary result.",
+    "alternative": "Cell state could confound a genotype association.",
+    "missing": "Separate β-catenin activity and genotype measurements.",
+    "directional_prediction": "Higher experimentally verified pathway activity weakens the RELA-dependent component.",
+    "falsification_test": "Test for a pathway-activity by RELA interaction in matched backgrounds.",
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "id": "H5",
+    "mechanism": "AP-1 or CEBPB explains context dependence",
+    "support": "PMID:8413306, PMID:1331059 and PMID:8999951.",
+    "contrary": "NF-kB/C/EBP effects can change sign with site context (PMID:8413306).",
+    "alternative": "Context-dependent accessibility or related factors could drive the signal.",
+    "missing": "Endogenous perturbation with RELA/HIF1A measured concurrently.",
+    "directional_prediction": "AP-1 or CEBPB explains residual nascent RNA variation.",
+    "falsification_test": "Quantify whether perturbing either improves predictions in held-out contexts.",
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "id": "H6",
+    "mechanism": "RNA stability contributes to induction",
+    "support": "No curated source in this case study.",
+    "contrary": "No curated contrary result.",
+    "alternative": "Changes in synthesis could explain mature RNA.",
+    "missing": "Paired nascent/mature RNA and independent decay measurements.",
+    "directional_prediction": "Mature RNA decay slows in the inducing condition.",
+    "falsification_test": "Test whether the decay rate changes while accounting for synthesis.",
+    "label": "Unvalidated hypothesis"
+  }
+]

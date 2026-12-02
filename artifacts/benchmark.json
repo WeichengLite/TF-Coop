@@ -1,0 +1,32 @@
+{
+  "label": "Synthetic demonstration data",
+  "seed": 42,
+  "held_out_group_expression_rmse": {
+    "additive": 0.38048373977239514,
+    "multiplicative": 0.2519690371274959,
+    "ridge_main_effects": 0.37990006464320647,
+    "pairwise": 0.12139972238098055
+  },
+  "held_out_condition_occupancy_rmse": {
+    "independent": 0.04603303774954182,
+    "pairwise": 0.007024286617089413
+  },
+  "true_energies": [
+    -1.1,
+    0.25,
+    0.0
+  ],
+  "estimated_energies": [
+    -1.109510440647318,
+    0.2453332782769206,
+    0.01033301315795448
+  ],
+  "binding_jacobian_rank": 6,
+  "not_benchmarked": [
+    "Retrieval precision/recall",
+    "Grounding accuracy",
+    "Relationship extraction",
+    "LLM-only baseline",
+    "Experiment ranking effectiveness"
+  ]
+}

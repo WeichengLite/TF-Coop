@@ -1,0 +1,73 @@
+[
+  {
+    "experiment": "Factorial RELA/HIF1A perturbation with nascent RNA",
+    "tests": [
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "discrimination": 3,
+    "cost": 3,
+    "time": 3,
+    "context_weight": 1.0,
+    "uncertainty_weight": 1.0,
+    "score": 7.8,
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "experiment": "Paired RNA time course and decay measurements",
+    "tests": [
+      "H2",
+      "H6"
+    ],
+    "discrimination": 3,
+    "cost": 3,
+    "time": 3,
+    "context_weight": 1.0,
+    "uncertainty_weight": 1.0,
+    "score": 4.8,
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "experiment": "Pathway activity × RELA perturbation",
+    "tests": [
+      "H1",
+      "H4"
+    ],
+    "discrimination": 3,
+    "cost": 4,
+    "time": 4,
+    "context_weight": 1.0,
+    "uncertainty_weight": 1.0,
+    "score": 4.4,
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "experiment": "Matched occupancy under factorial perturbation",
+    "tests": [
+      "H3",
+      "H5"
+    ],
+    "discrimination": 3,
+    "cost": 5,
+    "time": 4,
+    "context_weight": 1.0,
+    "uncertainty_weight": 1.0,
+    "score": 4.15,
+    "label": "Unvalidated hypothesis"
+  },
+  {
+    "experiment": "Reporter or endogenous element perturbation",
+    "tests": [
+      "H3",
+      "H5"
+    ],
+    "discrimination": 2,
+    "cost": 4,
+    "time": 4,
+    "context_weight": 1.0,
+    "uncertainty_weight": 1.0,
+    "score": 2.4,
+    "label": "Unvalidated hypothesis"
+  }
+]
