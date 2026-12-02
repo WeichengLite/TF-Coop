@@ -19,7 +19,7 @@ The benchmark does not establish biological predictive accuracy, prospective exp
 The project source can be cloned into a new directory from the audited local Git bundle produced alongside the workspace. The bundle carries branch `main`. This transfers Git history without writing the managed workspace's protected metadata path.
 
 ```sh
-git clone artifacts/TF-Coop.bundle ../TF-Coop
+git clone --branch main artifacts/TF-Coop.bundle ../TF-Coop
 gh auth login --hostname github.com --git-protocol https --web
 gh auth status --hostname github.com
 gh api user --jq .login
