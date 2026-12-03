@@ -23,7 +23,7 @@ from tfcoop.evidence import (
 )
 from tfcoop.hypotheses import EXPERIMENTS, hypotheses, prioritize
 from tfcoop.kinetics import simulate
-from tfcoop.models import FACTORS, equilibrium, factorial, fit_binding, fit_rates
+from tfcoop.models import FACTORS, PAIRS, equilibrium, factorial, fit_binding, fit_rates
 from tfcoop.synthetic import ENERGIES, LOG_K, RATES, benchmark, datasets
 
 st.set_page_config(page_title="TF-Coop", layout="wide")
@@ -33,7 +33,7 @@ page = st.sidebar.radio("Page", [
     "Project Overview", "Scientific Landscape", "Regulatory DNA Viewer", "Regulatory Knowledge Graph",
     "Cooperativity Model", "Regulatory Dynamics", "Hypothesis Comparison",
     "Experiment Prioritization", "Benchmark and Validation",
-])
+], key="analysis_page")
 gene = st.sidebar.text_input("Human target gene", CONFIG["gene"]).strip().upper()
 factors = [value.strip().upper() for value in st.sidebar.text_input(
     "Candidate regulators (comma separated)", ", ".join(CONFIG["factors"])).split(",") if value.strip()]
@@ -98,9 +98,30 @@ def network_chart(result):
 
 try:
     if page == "Project Overview":
-        st.markdown("Compare regulatory explanations using source-linked evidence, occupancy models and perturbation data.")
-        st.markdown("The offline case study couples published CXCL8 evidence with explicitly labeled synthetic model inputs.")
-        st.info("Uploads are analyzed locally. Public retrieval sends the target and factor symbols only.")
+        st.subheader("Explore CXCL8 regulation")
+        st.markdown(
+            "Trace published regulatory claims to their source assays, compare models on synthetic data, "
+            "and review hypotheses for follow-up experiments."
+        )
+        for column, title, description, destination in zip(
+            st.columns(3),
+            ("Published evidence", "Synthetic models", "Proposed experiments"),
+            (
+                "Inspect curated claims and their assay context.",
+                "Compare interaction models on held-out conditions and biological groups.",
+                "See which experiments distinguish the competing hypotheses.",
+            ),
+            ("Scientific Landscape", "Benchmark and Validation", "Experiment Prioritization"),
+        ):
+            with column:
+                st.markdown(f"**{title}**")
+                st.write(description)
+                st.button(
+                    destination,
+                    on_click=st.session_state.update,
+                    kwargs={"analysis_page": destination},
+                )
+        st.caption("Uploads are analyzed locally. Public retrieval sends the target and factor symbols only.")
     elif page == "Scientific Landscape":
         st.subheader(PUBLISHED)
         table([asdict(row) for row in claims])
@@ -276,6 +297,28 @@ try:
         show_json("Download experiment ranking", "experiments.json", rows)
     else:
         st.caption(SYNTHETIC)
-        st.json(benchmark())
+        results = benchmark()
+        st.write(f"Seed {results['seed']}. Lower RMSE means better held-out prediction.")
+        for column, title, metric in zip(
+            st.columns(2),
+            ("Expression by held-out biological group", "Occupancy by held-out condition"),
+            ("held_out_group_expression_rmse", "held_out_condition_occupancy_rmse"),
+        ):
+            with column:
+                st.subheader(title)
+                errors = results[metric]
+                labels = [name.replace("_", " ").capitalize() for name in errors]
+                figure = go.Figure(go.Bar(x=labels, y=list(errors.values())))
+                figure.update_layout(yaxis_title="RMSE")
+                st.plotly_chart(figure)
+        st.subheader("Recovery of simulated interaction energies")
+        table(pd.DataFrame({
+            "Regulator pair": [f"{FACTORS[i]} × {FACTORS[j]}" for i, j in PAIRS],
+            "Simulated energy (kBT)": results["true_energies"],
+            "Estimated energy (kBT)": results["estimated_energies"],
+        }))
+        st.caption(f"Binding Jacobian rank {results['binding_jacobian_rank']} of 6. HCC predictive accuracy remains unvalidated.")
+        st.write("Outside this benchmark · " + ", ".join(results["not_benchmarked"]))
+        show_json("Download benchmark results", "benchmark.json", results)
 except (ValueError, KeyError, RuntimeError) as exc:
     st.error(str(exc))
