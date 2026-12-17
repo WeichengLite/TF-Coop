@@ -22,6 +22,9 @@ private/
 manuscripts/
 raw/
 data/
+!src/tfcoop/data/
+src/tfcoop/data/*
+!src/tfcoop/data/cxcl8_promoter_v1.json
 clinical/
 sequencing/
 unpublished/
