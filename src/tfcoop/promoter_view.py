@@ -7,25 +7,17 @@ import streamlit as st
 from tfcoop.dna import Promoter, scan
 from tfcoop.evidence import load_promoter
 from tfcoop.regulator_workspace import (
+    RESOLUTION_LABELS,
     regulator_picker,
     show_evidence_graph,
     show_nearest_neighbor,
+    show_observation,
 )
 from tfcoop.workspace_style import AMBER, GRID, TEAL, VIOLET, figure_theme
 
 WINDOWS = {"Core proximal promoter": (-200, 50), "Extended promoter": (-1500, 100)}
-TYPES = {
-    "reporter_test": "Reporter test",
-    "binding_observed": "Binding observed",
-    "expression_perturbation": "Perturbation",
-    "motif_prediction": "Motif prediction",
-}
-RESOLUTION_LABELS = {
-    "base_pair_motif": "Sequence-resolved site",
-    "chip_region": "ChIP amplicon",
-    "gene_level": "Gene level · no verified interval",
-}
-SELECTION_KEY = "cxcl8_selected_feature"
+SELECTION_KEY = "cxcl8_map_focus"
+FEATURE_PICKER = "cxcl8_selected_feature"
 
 
 def promoter_figure(features, selected, bounds, predictions):
@@ -99,19 +91,8 @@ def inspect_chart_selection(chart_key, feature_ids):
             st.session_state[SELECTION_KEY] = feature_id
 
 
-def show_observation(row):
-    citation = row["citation"]
-    badge = TYPES[row["evidence_type"]]
-    detail = f"{row['direction']} · {RESOLUTION_LABELS[row['resolution']]}"
-    st.markdown(
-        f'<span class="assay-badge">{badge}</span> &nbsp;{escape(detail)}',
-        unsafe_allow_html=True,
-    )
-    st.markdown(f"{row['assay']} · {row['cell_type']} · {row['stimulus']}")
-    if row["subunits"]:
-        st.caption("Subunits — " + ", ".join(row["subunits"]))
-    st.write(row["result_summary"])
-    st.markdown(f"[{citation['authors']} ({citation['year']}) · {citation['figure']}]({citation['url']})")
+def remember_feature():
+    st.session_state[SELECTION_KEY] = st.session_state[FEATURE_PICKER]
 
 
 def show_reference(reference, feature, bounds):
@@ -215,8 +196,9 @@ def show_locus(bundle, families):
                 show_reference(reference, features[selected], bounds)
     with details, st.container(key="locus_evidence"):
         if features:
+            st.session_state[FEATURE_PICKER] = selected
             feature_id = st.selectbox(
-                "Inspect a site or binding region", list(features), key=SELECTION_KEY,
+                "Inspect a site or binding region", list(features), key=FEATURE_PICKER, on_change=remember_feature,
                 format_func=lambda key: f"{features[key]['tf_family']} · {RESOLUTION_LABELS[features[key]['resolution']]}",
             )
             show_feature_evidence(bundle, features[feature_id], bounds)

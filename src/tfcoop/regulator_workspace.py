@@ -1,4 +1,6 @@
 """Shared evidence graph and nearest-neighbor scenario controls."""
+from html import escape
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -6,6 +8,26 @@ import streamlit as st
 
 from tfcoop.models import nearest_neighbor
 from tfcoop.workspace_style import GRID, INK, MUTED, TEAL, VIOLET, figure_theme
+
+TYPES = {
+    "reporter_test": "Reporter test",
+    "binding_observed": "Binding observed",
+    "expression_perturbation": "Perturbation",
+    "motif_prediction": "Motif prediction",
+}
+RESOLUTION_LABELS = {
+    "base_pair_motif": "Sequence-resolved site",
+    "chip_region": "ChIP amplicon",
+    "gene_level": "Gene level · no verified interval",
+}
+GRAPH_FOCUS = "cxcl8_graph_selected_regulator"
+GRAPH_PICKER = "cxcl8_graph_focus"
+GRAPH_CHART = "cxcl8_evidence_network"
+GRAPH_STYLES = {
+    "base_pair_motif": ("Sequence-resolved", TEAL, "solid"),
+    "chip_region": ("ChIP region", VIOLET, "solid"),
+    "gene_level": ("Gene-level evidence", "#90AED1", "dot"),
+}
 
 DEFAULT_FAMILIES = ("AP-1", "C/EBP", "NF-κB")
 FAMILY_STATE = "cxcl8_regulator_families"
@@ -29,40 +51,135 @@ def regulator_picker(bundle):
         )
 
 
+def show_observation(row):
+    citation = row["citation"]
+    badge = TYPES[row["evidence_type"]]
+    detail = f"{row['direction']} · {RESOLUTION_LABELS[row['resolution']]}"
+    st.markdown(
+        f'<span class="assay-badge">{badge}</span> &nbsp;{escape(detail)}',
+        unsafe_allow_html=True,
+    )
+    st.markdown(f"{row['assay']} · {row['cell_type']} · {row['stimulus']}")
+    if row["subunits"]:
+        st.caption("Subunits — " + ", ".join(row["subunits"]))
+    st.write(row["result_summary"])
+    st.markdown(f"[{citation['authors']} ({citation['year']}) · {citation['figure']}]({citation['url']})")
+
+
+def graph_resolution(bundle):
+    tiers = {feature["tf_family"]: "chip_region" for feature in bundle["features"]}
+    tiers.update({feature["tf_family"]: "base_pair_motif" for feature in bundle["features"]
+                  if feature["resolution"] == "base_pair_motif"})
+    return tiers
+
+
+def evidence_graph_figure(grouped, tiers, focus):
+    names = list(grouped)
+    positions = list(reversed(range(len(names))))
+    middle = (len(names) - 1) / 2
+    figure = go.Figure()
+    for name, y in zip(names, positions):
+        label, color, dash = GRAPH_STYLES[tiers.get(name, "gene_level")]
+        active = name == focus
+        figure.add_shape(
+            type="path", path=f"M .425,{y} C .56,{y} .59,{middle} .735,{middle}",
+            line={"color": color, "width": 3 if active else 1.5, "dash": dash},
+            opacity=1 if active else .52, layer="below",
+        )
+        figure.add_bar(
+            x=[.4], base=[.026], y=[y], width=.65, orientation="h", customdata=[name],
+            marker={"color": "#20384A" if active else "#132135",
+                    "line": {"color": color if active else "#30465D", "width": 1.5 if active else 1}},
+            hovertemplate=f"<b>{escape(name)}</b><br>{label}<br>{len(grouped[name])} observations<extra></extra>",
+        )
+        node_label = "GR / NR3C1" if name == "Glucocorticoid receptor" else name
+        figure.add_annotation(
+            x=.054, y=y, text=f"<b>{escape(node_label)}</b>", showarrow=False,
+            xanchor="left", align="left", font={"color": INK, "size": 12},
+        )
+        figure.add_annotation(
+            x=.397, y=y, text=str(len(grouped[name])), showarrow=False, xanchor="right",
+            font={"color": color, "size": 11}, bgcolor="#0E1A29", bordercolor="#314458", borderpad=3,
+        )
+
+    figure.add_shape(
+        type="rect", x0=.735, x1=.975, y0=middle - .48, y1=middle + .48,
+        fillcolor="#123B3A", line={"color": TEAL, "width": 1.3},
+    )
+    figure.add_annotation(
+        x=.855, y=middle, text="<b>CXCL8</b><br>Target gene", showarrow=False,
+        align="center", font={"size": 13, "color": "#D8FBEF"},
+    )
+    figure.update_layout(
+        barmode="overlay", clickmode="event+select", showlegend=False, height=max(230, len(names) * 46 + 35),
+        xaxis={"visible": False, "range": [0, 1], "fixedrange": True},
+        yaxis={"visible": False, "range": [-.69, len(names) - .31], "fixedrange": True},
+    )
+    figure_theme(figure)
+    figure.update_layout(margin={"l": 3, "r": 3, "t": 10, "b": 10})
+    return figure
+
+
+def focus_graph_node(families):
+    points = st.session_state[GRAPH_CHART]["selection"]["points"]
+    if points and points[-1].get("customdata") in families:
+        st.session_state[GRAPH_FOCUS] = points[-1]["customdata"]
+
+
+def remember_graph_focus():
+    st.session_state[GRAPH_FOCUS] = st.session_state[GRAPH_PICKER]
+
+
 def show_evidence_graph(bundle, families):
     st.subheader("Regulatory evidence graph")
-    rows = [row for row in bundle["observations"] if row["tf_family"] in families]
-    if not rows:
+    if not families:
         st.info("Select regulators to show their links to CXCL8.")
         return
-    ordered = sorted(families)
-    count = len(ordered)
-    positions = list(reversed(range(count)))
-    middle = (count - 1) / 2
-    figure = go.Figure()
-    for y in positions:
-        figure.add_shape(type="line", x0=.31, x1=.74, y0=y, y1=middle,
-                         line={"color": "#416179", "width": 1.25}, layer="below")
-    resolved = {row["tf_family"] for row in bundle["features"]}
-    figure.add_scatter(
-        x=[.3] * count, y=positions, text=ordered, mode="markers+text", textposition="middle left",
-        marker={"size": 16, "color": [TEAL if family in resolved else VIOLET for family in ordered]},
-        customdata=[sum(row["tf_family"] == family for row in rows) for family in ordered],
-        hovertemplate="%{text}<br>%{customdata} curated observations<extra></extra>",
-    )
-    figure.add_scatter(x=[.76], y=[middle], text=["CXCL8"], textposition="middle right",
-                       mode="markers+text", marker={"size": 22, "color": INK},
-                       hovertemplate="CXCL8<extra></extra>")
-    figure.update_layout(height=max(245, count * 36 + 65), showlegend=False,
-                         xaxis={"visible": False, "range": [0, 1], "fixedrange": True},
-                         yaxis={"visible": False, "range": [-.75, count - .25], "fixedrange": True})
-    st.plotly_chart(figure_theme(figure), use_container_width=True, config={"displayModeBar": False})
-    st.caption("Each edge represents curated evidence for a regulator–CXCL8 relationship.")
-    st.dataframe([
-        {"Regulator": row["tf_family"], "Assay": row["assay"], "Context": row["cell_type"],
-         "Finding": row["result_summary"], "Paper": row["citation"]["url"]}
-        for row in rows
-    ], hide_index=True, use_container_width=True, column_config={"Paper": st.column_config.LinkColumn("Paper")})
+    grouped = {family: [] for family in sorted(families)}
+    for row in bundle["observations"]:
+        if row["tf_family"] in grouped:
+            grouped[row["tf_family"]].append(row)
+    tiers = graph_resolution(bundle)
+    if st.session_state.get(GRAPH_FOCUS) not in grouped:
+        st.session_state[GRAPH_FOCUS] = "NF-κB" if "NF-κB" in grouped else next(iter(grouped))
+
+    canvas, detail = st.columns([1.65, 1], gap="medium")
+    with canvas, st.container(key="network_canvas"):
+        st.caption(f"{len(grouped)} regulators   ·   {sum(map(len, grouped.values()))} linked observations")
+        st.plotly_chart(
+            evidence_graph_figure(grouped, tiers, st.session_state[GRAPH_FOCUS]),
+            key=GRAPH_CHART, use_container_width=True, config={"displayModeBar": False},
+            selection_mode="points", on_select=lambda: focus_graph_node(grouped),
+        )
+        legend = "".join(
+            f'<span><b style="color:{color}">●</b> {label}</span>'
+            for label, color, _ in GRAPH_STYLES.values()
+        )
+        st.markdown(f'<div class="locus-legend">{legend}</div>', unsafe_allow_html=True)
+        st.caption("Edges connect published evidence to CXCL8. Color shows the most precise mapped evidence for each regulator.")
+
+    with detail, st.container(key="network_inspector"):
+        st.session_state[GRAPH_PICKER] = st.session_state[GRAPH_FOCUS]
+        focus = st.selectbox("Inspect a regulator", list(grouped), key=GRAPH_PICKER, on_change=remember_graph_focus)
+        st.markdown(f"#### {focus} → CXCL8")
+        observations = grouped[focus]
+        papers = {row["citation"]["pmid"] or row["citation"]["doi"] for row in observations}
+        publication_label = "publication" if len(papers) == 1 else "publications"
+        st.caption(f"{len(papers)} {publication_label} · {GRAPH_STYLES[tiers.get(focus, 'gene_level')][0]}")
+        first = next((row for row in observations if row["resolution"] != "gene_level"), observations[0])
+        show_observation(first)
+        if len(observations) > 1:
+            with st.expander("More observations"):
+                for row in observations:
+                    if row is not first:
+                        show_observation(row)
+
+    with st.expander("All selected observations"):
+        st.dataframe([
+            {"Regulator": row["tf_family"], "Assay": row["assay"], "Context": row["cell_type"],
+             "Finding": row["result_summary"], "Paper": row["citation"]["url"]}
+            for rows in grouped.values() for row in rows
+        ], hide_index=True, use_container_width=True, column_config={"Paper": st.column_config.LinkColumn("Paper")})
 
 
 def show_nearest_neighbor(bundle, families):

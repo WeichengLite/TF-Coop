@@ -1,0 +1,3 @@
+# Install TF-Coop and use the versions tested in CI.
+-c constraints-ci.txt
+.

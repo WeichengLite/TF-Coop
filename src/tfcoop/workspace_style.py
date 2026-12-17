@@ -36,7 +36,8 @@ def style():
       .st-key-regulator_picker [data-baseweb="tag"] {background:#1b4948; color:#bbfff1; border:1px solid #31756a}
       [data-testid="stTabs"] [data-baseweb="tab-list"] {gap:1.2rem; border-bottom:1px solid #26364c}
       [data-testid="stTabs"] button[role="tab"] {padding-left:.15rem; padding-right:.15rem; font-weight:650}
-      .st-key-locus_map, .st-key-locus_evidence, .st-key-nn_output {
+      .st-key-locus_map, .st-key-locus_evidence, .st-key-nn_output,
+      .st-key-network_canvas, .st-key-network_inspector {
         border:1px solid #283951; border-radius:.85rem; padding:1rem 1.15rem; background:#101b2b}
       .st-key-locus_map h3, .st-key-locus_evidence h3, .st-key-nn_output h3 {letter-spacing:-.025em; padding-top:0}
       .locus-legend {display:flex; flex-wrap:wrap; gap:.5rem 1rem; color:#acc1d9; font-size:.74rem}

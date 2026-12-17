@@ -54,6 +54,10 @@ def test_shared_regulator_selection_updates_evidence_and_model():
     assert not app.exception
     assert not any("C/EBP" in option for option in app.selectbox[0].options)
     assert any("STAT3" in option for option in app.selectbox[0].options)
+    app.selectbox(key="cxcl8_graph_focus").set_value("STAT3").run()
+    assert not app.exception
+    assert any("STAT3 → CXCL8" in entry.value for entry in app.markdown)
+    assert app.selectbox[0].value == "nfkb"
     assert set(app.dataframe[0].value["Regulator"]) == {"AP-1", "NF-κB", "STAT3"}
     assert list(app.dataframe[1].value["Site"]) == ["AP-1", "NF-κB"]
     assert any("Modeled neighboring pairs · None" in caption.value for caption in app.caption)
