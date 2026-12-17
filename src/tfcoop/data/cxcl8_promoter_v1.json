@@ -1,0 +1,972 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "gene": "CXCL8",
+    "assembly": "GRCh38",
+    "refseq_contig": "NC_000004.12",
+    "refseq_transcript": "NM_000584.4",
+    "ensembl_transcript": "ENST00000307407.8",
+    "chrom": "chr4",
+    "strand": 1,
+    "tss": 73740569,
+    "start": 73739069,
+    "end": 73740669,
+    "sequence": "CTATAGAATTCAGTGTAACCCAGGCATTATTTTATCCTCAAGTCTTAGGTTGGTTGGAGAAAGATAACAAAAAGAAACATGATTGTGCAGAAACAGACAAACCTTTTTGGAAAGCATTTGAAAATGGCATTCCCCCTCCACAGTGTGTTCACAGTGTGGGCAAATTCACTGCTCTGTCGTACTTTCTGAAAATGAAGAACTGTTACACCAAGGTGAATTATTTATAAATTATGTACTTGCCCAGAAGCGAACAGACTTTTACTATCATAAGAACCCTTCCTTGGTGCTCTTTATCTACAGAATCCAAGACCTTTCAAGAAAGGTCTTGGATTCTTTTCTTCAGGACACTAGGACATAAAGCCACCTTTTTATGATTTGTTGAAATTTCTCACTCCATCCCTTTTGCTAGTGATCATGGGTCCTCAGAGGTCAGACTTGGTGTCCTTGGATAAAGAGCATGAAGCAACAGTGGCTGAACCAGAGTTGGAACCCAGATGCTCTTTCCACTAAGCATACAACTTTCCATTAGATAACACCTCCCTCCCACCCCAACCAAGCAGCTCCAGTGCACCACTTTCTGGAGCATAAACATACCTTAACTTTACAACTTGAGTGGCCTTGAATACTGTTCCTATCTGGAATGTGCTGTTCTCTTTCATCTTCCTCTATTGAAGCCCTCCTATTCCTCAATGCCTTGCTCCAACTGCCTTTGGAAGATTCTGCTCTTATGCCTCCACTGGAATTAATGTCTTAGTACCACTTGTCTATTCTGCTATATAGTCAGTCCTTACATTGCTTTCTTCTTCTGATAGACCAAACTCTTTAAGGACAAGTACCTAGTCTTATCTATTTCTAGATCCCCCACATTACTCAGAAAGTTACTCCATAAATGTTTGTGGAACTGATTTCTATGTGAAGCACATGTGCCCCTTCACTCTGTTAACATGCATTAGAAAACTAAATCTTTTGAAAAGTTGTAGTATGCCCCCTAAGAGCAGTAACAGTTCCTAGAAACTCTCTAAAATGCTTAGAAAAAGATTTATTTTAAATTACCTCCCCAATAAAATGATTGGCTGGCTTATCTTCACCATCATGATAGCATCTGTAATTAACTGAAAAAAAATAATTATGCCATTAAAAGAAAATCATCCATGATCTTGTTCTAACACCTGCCACTCTAGTACTATATCTGTCACATGGTACTATGATAAAGTTATCTAGAAATAAAAAAGCATACAATTGATAATTCACCAAATTGTGGAGCTTCAGTATTTTAAATGTATATTAAAATTAAATTATTTTAAAGATCAAAGAAAACTTTCGTCATACTCCGTATTTGATAAGGAACAAATAGGAAGTGTGATGACTCAGGTTTGCCCTGAGGGGATGGGCCATCAGTTGCAAATCGTGGAATTTCCTCTGACATAATGAAAAGATGAGGGTGCATAAGTTCTCTAGTAGGGTGATGATATAAAAAGCCACCGGAGCACTCCATAAGGCACAAACTTTCAGAGACAGCAGAGCACACAAGCTTCTAGGACAAGAGCCAGGAAGAAACCACCGGAAGGAACCATCTCACTGTGTGTAAACATGACTTCCAA",
+    "sha256": "ecfdf0d5333b916f8992e56ddd23b94f5f83fe05d445991592447d56d7ad3d7e",
+    "sources": {
+      "ensembl": "https://rest.ensembl.org/sequence/region/human/4:73739069..73740669:1",
+      "refseq": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000004.12&seq_start=73739069&seq_stop=73740669&strand=1&rettype=fasta&retmode=text"
+    }
+  },
+  "features": [
+    {
+      "id": "ap1",
+      "tf_family": "AP-1",
+      "resolution": "base_pair_motif",
+      "source_sequence": "TGACTCA",
+      "paper_coordinates": "−126 to −120 (Tomita et al., Fig. 3A)",
+      "chrom": "chr4",
+      "start": 73740432,
+      "end": 73740438,
+      "tss_start": -137,
+      "tss_end": -131,
+      "ref_seq": "TGACTCA"
+    },
+    {
+      "id": "cebp",
+      "tf_family": "C/EBP",
+      "resolution": "base_pair_motif",
+      "source_sequence": "CAGTTGCAAATCG",
+      "paper_coordinates": "−94 to −81 (Tomita et al., Fig. 3A; printed site span)",
+      "chrom": "chr4",
+      "start": 73740464,
+      "end": 73740476,
+      "tss_start": -105,
+      "tss_end": -93,
+      "ref_seq": "CAGTTGCAAATCG"
+    },
+    {
+      "id": "nfkb",
+      "tf_family": "NF-κB",
+      "resolution": "base_pair_motif",
+      "source_sequence": "TGGAATTTCCT",
+      "paper_coordinates": "−80 to −70 (Tomita et al., Fig. 3A)",
+      "chrom": "chr4",
+      "start": 73740477,
+      "end": 73740487,
+      "tss_start": -92,
+      "tss_end": -82,
+      "ref_seq": "TGGAATTTCCT"
+    },
+    {
+      "id": "nfat-chip",
+      "tf_family": "NFAT",
+      "resolution": "chip_region",
+      "reference_oriented_ends": [
+        "AAGTGTGATGACTCAGGTTTGC",
+        "CAGCAGAGCACACAAGCTTC"
+      ],
+      "paper_coordinates": "Promoter amplicon, primer sequences in Kaunisto et al., Methods §3.5",
+      "chrom": "chr4",
+      "start": 73740424,
+      "end": 73740603,
+      "tss_start": -145,
+      "tss_end": 34
+    },
+    {
+      "id": "gr-chip",
+      "tf_family": "Glucocorticoid receptor",
+      "resolution": "chip_region",
+      "reference_oriented_ends": [
+        "GGGCCATCAGTTGCAAATC",
+        "GAAGAAACCACCGGAAGGAA"
+      ],
+      "paper_coordinates": "−121 to +61 (Luecke and Yamamoto, ChIP Methods; primers from Nissen and Yamamoto, 2000)",
+      "chrom": "chr4",
+      "start": 73740457,
+      "end": 73740638,
+      "tss_start": -112,
+      "tss_end": 69
+    },
+    {
+      "id": "nkrf-chip",
+      "tf_family": "NRF",
+      "resolution": "chip_region",
+      "reference_oriented_ends": [
+        "GGTTTGCCCTGAGGGGATGG",
+        "AGAGACAGCAGAGCACACAAG"
+      ],
+      "paper_coordinates": "CXCL8 promoter amplicon spanning the NRE (Fig. 5A and ChIP Methods)",
+      "chrom": "chr4",
+      "start": 73740439,
+      "end": 73740599,
+      "tss_start": -130,
+      "tss_end": 30
+    },
+    {
+      "id": "stat3-chip",
+      "tf_family": "STAT3",
+      "resolution": "chip_region",
+      "reference_oriented_ends": [
+        "TGCCATTAAAAGAAAATCATCCA",
+        "ACCGGAGCACTCCATAAGG"
+      ],
+      "paper_coordinates": "−359 to +10 (Yoshida et al., chromatin immunoprecipitation Methods)",
+      "chrom": "chr4",
+      "start": 73740198,
+      "end": 73740567,
+      "tss_start": -371,
+      "tss_end": -2
+    }
+  ],
+  "observations": [
+    {
+      "id": "tomita-ap1",
+      "tf_family": "AP-1",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "ap1",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "LU99",
+      "stimulus": "TNF-α",
+      "result_summary": "Mutation reduced TNF-α-induced reporter activity.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Tomita et al.",
+        "year": 2014,
+        "pmid": null,
+        "doi": "10.1371/journal.pone.0108957",
+        "url": "https://doi.org/10.1371/journal.pone.0108957.g003",
+        "figure": "Fig. 3A, C"
+      }
+    },
+    {
+      "id": "tomita-cebp",
+      "tf_family": "C/EBP",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "cebp",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "LU99",
+      "stimulus": "TNF-α",
+      "result_summary": "Activity was retained when the C/EBP site was mutated.",
+      "direction": "No loss of induction",
+      "citation": {
+        "authors": "Tomita et al.",
+        "year": 2014,
+        "pmid": null,
+        "doi": "10.1371/journal.pone.0108957",
+        "url": "https://doi.org/10.1371/journal.pone.0108957.g003",
+        "figure": "Fig. 3A, C"
+      }
+    },
+    {
+      "id": "tomita-nfkb",
+      "tf_family": "NF-κB",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "nfkb",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "LU99",
+      "stimulus": "TNF-α",
+      "result_summary": "Mutation strongly reduced TNF-α-induced reporter activity.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Tomita et al.",
+        "year": 2014,
+        "pmid": null,
+        "doi": "10.1371/journal.pone.0108957",
+        "url": "https://doi.org/10.1371/journal.pone.0108957.g003",
+        "figure": "Fig. 3A, C"
+      }
+    },
+    {
+      "id": "khanjani-nfkb-reporter",
+      "tf_family": "NF-κB",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "nfkb",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "NF-κB site mutation markedly lowered basal reporter activity and eliminated the IL-1β response.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 2"
+      }
+    },
+    {
+      "id": "khanjani-ap1-reporter",
+      "tf_family": "AP-1",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "ap1",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "AP-1 site mutation lowered basal activity; an IL-1β response remained.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 2"
+      }
+    },
+    {
+      "id": "khanjani-cebp-reporter",
+      "tf_family": "C/EBP",
+      "subunits": [],
+      "resolution": "base_pair_motif",
+      "feature_id": "cebp",
+      "evidence_type": "reporter_test",
+      "assay": "Luciferase reporter mutagenesis",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "C/EBP site mutation left basal reporter activity similar and eliminated IL-1β induction.",
+      "direction": "Stimulus-dependent activation",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 2"
+      }
+    },
+    {
+      "id": "khanjani-cebp-knockdown",
+      "tf_family": "C/EBP",
+      "subunits": [
+        "CEBPB/C/EBPβ",
+        "CEBPD/C/EBPδ"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "Subunit siRNA and secreted CXCL8 ELISA",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "Knockdown of either subunit increased the IL-1β response, in contrast with the reporter site mutation.",
+      "direction": "Repression in this knockdown assay",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 3B, C"
+      }
+    },
+    {
+      "id": "khanjani-nfkb-knockdown",
+      "tf_family": "NF-κB",
+      "subunits": [
+        "RELA/p65"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "Subunit siRNA and secreted CXCL8 ELISA",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "RELA knockdown eliminated the IL-1β-stimulated increase.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 3B"
+      }
+    },
+    {
+      "id": "khanjani-ap1-knockdown",
+      "tf_family": "AP-1",
+      "subunits": [
+        "JUN/c-Jun",
+        "FOS/c-Fos"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "Subunit siRNA and secreted CXCL8 ELISA",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "Knockdown of either subunit reduced the IL-1β response.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 3B"
+      }
+    },
+    {
+      "id": "nfat-chip",
+      "tf_family": "NFAT",
+      "subunits": [
+        "NFATC2/NFAT1"
+      ],
+      "resolution": "chip_region",
+      "feature_id": "nfat-chip",
+      "evidence_type": "binding_observed",
+      "assay": "ChIP-qPCR",
+      "cell_type": "MDA-MB-231",
+      "stimulus": "Thapsigargin ± cyclosporine A",
+      "result_summary": "Endogenous NFAT1 occupancy increased at the assayed CXCL8 promoter amplicon after thapsigargin. Cyclosporine A inhibited recruitment.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Kaunisto et al.",
+        "year": 2015,
+        "pmid": null,
+        "doi": "10.1016/j.molonc.2015.02.004",
+        "url": "https://doi.org/10.1016/j.molonc.2015.02.004",
+        "figure": "Fig. 3C; Methods §3.5"
+      }
+    },
+    {
+      "id": "khanjani-NF-κB-chip",
+      "tf_family": "NF-κB",
+      "subunits": [
+        "RELA/p65"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "binding_observed",
+      "assay": "Promoter ChIP-PCR",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "Recruitment increased with IL-1β. The published Table 2 primer sequences do not exactly match the GRCh38 reference as printed, so this observation has no mapped interval in the bundle.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 1B and Table 2"
+      }
+    },
+    {
+      "id": "khanjani-AP-1-chip",
+      "tf_family": "AP-1",
+      "subunits": [
+        "JUN/c-Jun",
+        "FOS/c-Fos"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "binding_observed",
+      "assay": "Promoter ChIP-PCR",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "Recruitment increased with IL-1β. The published Table 2 primer sequences do not exactly match the GRCh38 reference as printed, so this observation has no mapped interval in the bundle.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 1B and Table 2"
+      }
+    },
+    {
+      "id": "khanjani-C/EBP-chip",
+      "tf_family": "C/EBP",
+      "subunits": [
+        "CEBPB/C/EBPβ",
+        "CEBPD/C/EBPδ"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "binding_observed",
+      "assay": "Promoter ChIP-PCR",
+      "cell_type": "Primary human myometrial cells",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "Recruitment increased with IL-1β. The published Table 2 primer sequences do not exactly match the GRCh38 reference as printed, so this observation has no mapped interval in the bundle.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Khanjani et al.",
+        "year": 2012,
+        "pmid": "22685373",
+        "doi": "10.1155/2012/504952",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22685373/",
+        "figure": "Fig. 1B and Table 2"
+      }
+    },
+    {
+      "id": "kunsch-cooperation",
+      "tf_family": "NF-κB",
+      "subunits": [
+        "RELA/p65",
+        "CEBPB/NF-IL6"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "reporter_test",
+      "assay": "Promoter cotransfection and transactivation",
+      "cell_type": "Cell-based human IL-8 promoter assays",
+      "stimulus": "RELA and NF-IL6 coexpression",
+      "result_summary": "RELA and NF-IL6 cooperated in promoter transactivation.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Kunsch et al.",
+        "year": 1994,
+        "pmid": "8207232",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8207232/",
+        "figure": "Abstract, cotransfection results"
+      }
+    },
+    {
+      "id": "stein-cooperation",
+      "tf_family": "C/EBP",
+      "subunits": [
+        "C/EBP",
+        "NF-κB"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "binding_observed",
+      "assay": "EMSA and promoter transfection",
+      "cell_type": "COS expression system and HeLa nuclear extracts",
+      "stimulus": "TNF-α for HeLa extracts",
+      "result_summary": "Binding of NF-κB promoted C/EBP binding on the adjacent site in vitro. Reporter effects depended on the site and factor combination.",
+      "direction": "Cooperative binding",
+      "citation": {
+        "authors": "Stein and Baldwin",
+        "year": 1993,
+        "pmid": "8413306",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8413306/",
+        "figure": "Abstract, EMSA results"
+      }
+    },
+    {
+      "id": "yasumoto-ap1",
+      "tf_family": "AP-1",
+      "subunits": [],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "reporter_test",
+      "assay": "Promoter deletion and mutation reporter",
+      "cell_type": "Human gastric cancer cells",
+      "stimulus": "TNF-α plus IFN-γ",
+      "result_summary": "Mutant reporters implicated the AP-1 and NF-κB elements in the combined cytokine response.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Yasumoto et al.",
+        "year": 1992,
+        "pmid": "1331059",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1331059/",
+        "figure": "Abstract, promoter mutant results"
+      }
+    },
+    {
+      "id": "wu-nfkb",
+      "tf_family": "NF-κB",
+      "subunits": [],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "reporter_test",
+      "assay": "Promoter reporter mutagenesis",
+      "cell_type": "Human epithelial cell promoter assay",
+      "stimulus": "Basal and IL-1β",
+      "result_summary": "The NF-κB element contributed to inducible activity, while AP-1 and C/EBP affected basal and induced reporter output.",
+      "direction": "Stimulus-dependent activation",
+      "citation": {
+        "authors": "Wu et al.",
+        "year": 1997,
+        "pmid": "8999951",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8999951/",
+        "figure": "Abstract; reporter mutagenesis"
+      }
+    },
+    {
+      "id": "wu-oct1",
+      "tf_family": "Oct-1",
+      "subunits": [
+        "POU2F1/Oct-1"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "reporter_test",
+      "assay": "EMSA and luciferase reporter mutagenesis",
+      "cell_type": "Human epithelial cell promoter assay",
+      "stimulus": "Basal",
+      "result_summary": "Oct-1 bound an element overlapping the C/EBP site in vitro and repressed basal reporter activity. The exact Oct-1 assay footprint has not been pinned in this bundle.",
+      "direction": "Repression",
+      "citation": {
+        "authors": "Wu et al.",
+        "year": 1997,
+        "pmid": "8999951",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8999951/",
+        "figure": "Scheme 1 and promoter assays"
+      }
+    },
+    {
+      "id": "edwards-airway",
+      "tf_family": "C/EBP",
+      "subunits": [
+        "CEBPB/NF-IL6",
+        "NF-κB"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "reporter_test",
+      "assay": "Mutant IL-8 promoter reporter",
+      "cell_type": "BEAS-2B human bronchial epithelial cells",
+      "stimulus": "IL-1β",
+      "result_summary": "The NF-IL6 and NF-κB sites were required for full IL-1β induction in the reporter assay.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Edwards et al.",
+        "year": 2005,
+        "pmid": "15939312",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15939312/",
+        "figure": "Abstract, mutant promoter results"
+      }
+    },
+    {
+      "id": "feng-hif",
+      "tf_family": "HIF-1",
+      "subunits": [
+        "HIF1A"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "HIF1A knockdown, qPCR and protein assay",
+      "cell_type": "Human hepatocellular carcinoma cell models",
+      "stimulus": "Hypoxia",
+      "result_summary": "HIF1A knockdown reduced CXCL8 mRNA and protein.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Feng et al.",
+        "year": 2018,
+        "pmid": "29881400",
+        "doi": null,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5984319/#Fig2",
+        "figure": "Fig. 2"
+      }
+    },
+    {
+      "id": "lin-hif",
+      "tf_family": "HIF-1",
+      "subunits": [
+        "HIF1A"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "HIF1A overexpression rescue and expression assays",
+      "cell_type": "Huh7 human hepatocellular carcinoma cells",
+      "stimulus": "Hypoxia plus ursodeoxycholic acid",
+      "result_summary": "HIF1A overexpression reversed drug-associated suppression of CXCL8. The generic HRE reporter measured HIF response activity.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Lin et al.",
+        "year": 2021,
+        "pmid": "34975472",
+        "doi": "10.3389/fphar.2021.755394",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34975472/",
+        "figure": "Results, HIF-1α overexpression rescue"
+      }
+    },
+    {
+      "id": "nourbakhsh-nkrf",
+      "tf_family": "NRF",
+      "subunits": [
+        "NKRF"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "Antisense NRF and IL-8 expression",
+      "cell_type": "Human cell culture",
+      "stimulus": "Basal and IL-1",
+      "result_summary": "Reducing NRF increased basal IL-8 expression and impaired IL-1-induced IL-8 secretion.",
+      "direction": "Basal repression; supports induction",
+      "citation": {
+        "authors": "Nourbakhsh et al.",
+        "year": 2001,
+        "pmid": "11071890",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11071890/",
+        "figure": "Abstract, antisense experiments"
+      }
+    },
+    {
+      "id": "oka-stat3",
+      "tf_family": "STAT3",
+      "subunits": [
+        "STAT3"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "STAT3 knockdown and overexpression",
+      "cell_type": "Human melanoma WM1205Lu and WM35 cells",
+      "stimulus": "Constitutive or experimentally activated STAT3",
+      "result_summary": "STAT3 depletion lowered IL-8 production; active STAT3 increased it in WM35. The reported upstream STAT3-like motif was proposed for functional follow-up.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Oka et al.",
+        "year": 2010,
+        "pmid": "19758315",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19758315/",
+        "figure": "Figs. 1–3"
+      }
+    },
+    {
+      "id": "sun-creb",
+      "tf_family": "CREB",
+      "subunits": [
+        "CREB"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "CREB shRNA and CXCL8 qRT-PCR",
+      "cell_type": "Human non-small-cell lung cancer cells",
+      "stimulus": "IL-1β",
+      "result_summary": "The study reported reduced cytokine-induced CXCL8 expression after CREB depletion.",
+      "direction": "Activation",
+      "citation": {
+        "authors": "Sun et al.",
+        "year": 2008,
+        "pmid": null,
+        "doi": "10.1158/1940-6207.CAPR-07-0002",
+        "url": "https://doi.org/10.1158/1940-6207.CAPR-07-0002",
+        "figure": "Fig. 4D"
+      }
+    },
+    {
+      "id": "gr-chip",
+      "tf_family": "Glucocorticoid receptor",
+      "subunits": [
+        "NR3C1/GR"
+      ],
+      "resolution": "chip_region",
+      "feature_id": "gr-chip",
+      "evidence_type": "binding_observed",
+      "assay": "ChIP-PCR",
+      "cell_type": "A549 human lung adenocarcinoma cells",
+      "stimulus": "TNF-α plus dexamethasone",
+      "result_summary": "GR occupancy increased at the assayed IL-8 promoter amplicon. The ChIP experiment resolves recruitment to the region.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Luecke and Yamamoto",
+        "year": 2005,
+        "pmid": "15879558",
+        "doi": "10.1101/gad.1297105",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1091745/",
+        "figure": "Fig. 2D; ChIP Methods"
+      }
+    },
+    {
+      "id": "gr-repression",
+      "tf_family": "Glucocorticoid receptor",
+      "subunits": [
+        "NR3C1/GR"
+      ],
+      "resolution": "gene_level",
+      "feature_id": null,
+      "evidence_type": "expression_perturbation",
+      "assay": "Nuclear run-on and RNA polymerase II ChIP",
+      "cell_type": "A549 human lung adenocarcinoma cells",
+      "stimulus": "TNF-α plus dexamethasone",
+      "result_summary": "The study localized glucocorticoid repression of CXCL8 transcription to a step after initiation.",
+      "direction": "Repression",
+      "citation": {
+        "authors": "Luecke and Yamamoto",
+        "year": 2005,
+        "pmid": "15879558",
+        "doi": "10.1101/gad.1297105",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1091745/",
+        "figure": "Fig. 3"
+      }
+    },
+    {
+      "id": "nkrf-chip",
+      "tf_family": "NRF",
+      "subunits": [
+        "NKRF"
+      ],
+      "resolution": "chip_region",
+      "feature_id": "nkrf-chip",
+      "evidence_type": "binding_observed",
+      "assay": "ChIP-PCR",
+      "cell_type": "MDA-MB-231-P3 cells",
+      "stimulus": "Control and Uc003xsl.1 knockdown",
+      "result_summary": "NKRF was enriched at this CXCL8 promoter amplicon; Uc003xsl.1 depletion increased enrichment.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Xu et al.",
+        "year": 2022,
+        "pmid": "34965935",
+        "doi": "10.1158/0008-5472.CAN-21-1446",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9359739/",
+        "figure": "Fig. 5A, B"
+      }
+    },
+    {
+      "id": "stat3-chip",
+      "tf_family": "STAT3",
+      "subunits": [
+        "STAT3"
+      ],
+      "resolution": "chip_region",
+      "feature_id": "stat3-chip",
+      "evidence_type": "binding_observed",
+      "assay": "ChIP-PCR",
+      "cell_type": "293/IL1RI human cells",
+      "stimulus": "IL-1 or IL-6",
+      "result_summary": "IL-1 and IL-6 recruited STAT3 to the assayed promoter region; the study distinguished STAT3 phosphorylation in the two conditions.",
+      "direction": "Occupancy",
+      "citation": {
+        "authors": "Yoshida et al.",
+        "year": 2004,
+        "pmid": "14593105",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14593105/",
+        "figure": "Fig. 5E"
+      }
+    }
+  ],
+  "candidate_review": [
+    {
+      "factor": "HIF-1 / HIF1A",
+      "query": "TITLE_ABS:HIF1A OR TITLE_ABS:\"HIF-1α\"",
+      "decision": "Gene-level perturbation. The two HCC papers do not localize HIF-1 to the CXCL8 promoter."
+    },
+    {
+      "factor": "NRF / NKRF",
+      "query": "TITLE_ABS:NKRF OR TITLE_ABS:\"repressing factor\"",
+      "decision": "Xu et al. ChIP mapped at amplicon resolution; gene-level antisense evidence also retained."
+    },
+    {
+      "factor": "Oct-1 / POU2F1",
+      "query": "TITLE_ABS:\"Oct-1\" OR TITLE_ABS:POU2F1",
+      "decision": "Reporter and biochemical evidence retained. Pin the original binding oligonucleotide before mapping."
+    },
+    {
+      "factor": "NFAT",
+      "query": "TITLE_ABS:NFAT OR TITLE_ABS:NFATC2 OR TITLE_ABS:NFAT1",
+      "decision": "ChIP amplicon anchored with both published primer ends."
+    },
+    {
+      "factor": "STAT3",
+      "query": "TITLE_ABS:STAT3",
+      "decision": "Yoshida et al. ChIP mapped at amplicon resolution; Oka et al. perturbation remains gene level."
+    },
+    {
+      "factor": "CREB",
+      "query": "TITLE_ABS:CREB OR TITLE_ABS:CREB1",
+      "decision": "Gene-level depletion evidence retained."
+    },
+    {
+      "factor": "SP1",
+      "query": "TITLE_ABS:SP1 OR TITLE_ABS:\"Sp-1\"",
+      "decision": "Excluded. Reviewed experiments on other promoters or consensus probes did not establish a CXCL8 site."
+    },
+    {
+      "factor": "GR / NR3C1",
+      "query": "TITLE_ABS:NR3C1 OR TITLE_ABS:\"glucocorticoid receptor\"",
+      "decision": "Promoter occupancy and transcriptional repression are assay-specific."
+    }
+  ],
+  "motif_profiles": [
+    {
+      "matrix_id": "MA0099.3",
+      "name": "FOS::JUN",
+      "pfm": {
+        "A": [
+          592.0,
+          3.0,
+          7.0,
+          820.0,
+          78.0,
+          5.0,
+          30.0,
+          992.0,
+          24.0,
+          277.0
+        ],
+        "C": [
+          111.0,
+          5.0,
+          1.0,
+          131.0,
+          180.0,
+          2.0,
+          963.0,
+          2.0,
+          313.0,
+          397.0
+        ],
+        "G": [
+          257.0,
+          2.0,
+          824.0,
+          4.0,
+          688.0,
+          2.0,
+          3.0,
+          2.0,
+          95.0,
+          164.0
+        ],
+        "T": [
+          40.0,
+          990.0,
+          168.0,
+          45.0,
+          54.0,
+          991.0,
+          4.0,
+          4.0,
+          568.0,
+          162.0
+        ]
+      },
+      "source": "https://jaspar.elixir.no/api/v1/matrix/MA0099.3/"
+    },
+    {
+      "matrix_id": "MA0466.1",
+      "name": "CEBPB",
+      "pfm": {
+        "A": [
+          13006.0,
+          75198.0,
+          0.0,
+          0.0,
+          4556.0,
+          0.0,
+          74715.0,
+          8654.0,
+          60151.0,
+          99494.0,
+          0.0
+        ],
+        "C": [
+          10026.0,
+          5868.0,
+          0.0,
+          0.0,
+          0.0,
+          99494.0,
+          5478.0,
+          51954.0,
+          39343.0,
+          0.0,
+          36038.0
+        ],
+        "G": [
+          33617.0,
+          18428.0,
+          0.0,
+          0.0,
+          75531.0,
+          0.0,
+          10015.0,
+          0.0,
+          0.0,
+          0.0,
+          2043.0
+        ],
+        "T": [
+          42845.0,
+          0.0,
+          99494.0,
+          99494.0,
+          19407.0,
+          0.0,
+          9286.0,
+          38886.0,
+          0.0,
+          0.0,
+          61413.0
+        ]
+      },
+      "source": "https://jaspar.elixir.no/api/v1/matrix/MA0466.1/"
+    },
+    {
+      "matrix_id": "MA0107.1",
+      "name": "RELA",
+      "pfm": {
+        "A": [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          10.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          2.0,
+          18.0,
+          18.0
+        ],
+        "G": [
+          11.0,
+          17.0,
+          18.0,
+          7.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T": [
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          16.0,
+          18.0,
+          16.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source": "https://jaspar.elixir.no/api/v1/matrix/MA0107.1/"
+    }
+  ]
+}

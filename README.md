@@ -14,7 +14,7 @@ tf-coop demo --output /tmp/tfcoop-demo
 python -m streamlit run app.py --server.headless true
 ```
 
-Open the dashboard at `http://127.0.0.1:8501`. Stop it with Ctrl+C. The CLI writes the case study report, SQLite claims, graph, three synthetic CSVs, hypotheses, experiment priorities and benchmark metrics to the selected directory. The offline demo and dashboard example data require no API key or network access after installation.
+Open the dashboard at `http://127.0.0.1:8501`. It opens on the curated human CXCL8 promoter. Click a site or ChIP region to inspect its reference bases, assay context and source figure. Switch between the core and extended windows, or enable the offline JASPAR prediction overlay. The other dashboard pages are under **Research Tools**. Stop the server with Ctrl+C. The CLI writes the case study report, SQLite claims, graph, three synthetic CSVs, hypotheses, experiment priorities and benchmark metrics to the selected directory. The offline demo and dashboard example data require no API key or network access after installation.
 
 The constraints pin the direct dependencies used in CI. See [development status](DEVELOPMENT_STATUS.md) for the tested environments, release checks, and current validation limits.
 
@@ -27,6 +27,14 @@ ruff check .
 ```
 
 Public retrieval contacts Europe PMC, Ensembl and JASPAR. Partial failures are written alongside successful responses and cause a nonzero exit. The app can select a transcript and change the promoter window and JASPAR IDs. See [data dictionary](docs/DATA_DICTIONARY.md) for local CSV formats. See [limitations](docs/LIMITATIONS.md) and [roadmap](ROADMAP.md) for validation scope.
+
+## Curated CXCL8 reference
+
+The offline viewer uses a 1,601-base GRCh38 sequence anchored to the CXCL8 MANE Select transcript. The [curation notes](docs/CXCL8_PROMOTER.md) document the mapping rules and the reviewed regulators. After installation, verify the bundled reference against Ensembl and RefSeq and reproduce all feature intervals.
+
+```sh
+python scripts/build_cxcl8_reference.py --verify
+```
 
 ## Architecture
 

@@ -24,16 +24,21 @@ from tfcoop.evidence import (
 from tfcoop.hypotheses import EXPERIMENTS, hypotheses, prioritize
 from tfcoop.kinetics import simulate
 from tfcoop.models import FACTORS, PAIRS, equilibrium, factorial, fit_binding, fit_rates
+from tfcoop.promoter_view import show_promoter
 from tfcoop.synthetic import ENERGIES, LOG_K, RATES, benchmark, datasets
 
 st.set_page_config(page_title="TF-Coop", layout="wide")
-st.title("TF-Coop")
-st.sidebar.header("Analysis")
-page = st.sidebar.radio("Page", [
+st.sidebar.button("CXCL8 Promoter", on_click=st.session_state.update, kwargs={"analysis_page": None})
+page = st.sidebar.radio("Research Tools", [
     "Project Overview", "Scientific Landscape", "Regulatory DNA Viewer", "Regulatory Knowledge Graph",
     "Cooperativity Model", "Regulatory Dynamics", "Hypothesis Comparison",
     "Experiment Prioritization", "Benchmark and Validation",
-], key="analysis_page")
+], index=None, key="analysis_page")
+if page is None:
+    show_promoter()
+    st.stop()
+
+st.title("TF-Coop")
 gene = st.sidebar.text_input("Human target gene", CONFIG["gene"]).strip().upper()
 factors = [value.strip().upper() for value in st.sidebar.text_input(
     "Candidate regulators (comma separated)", ", ".join(CONFIG["factors"])).split(",") if value.strip()]
