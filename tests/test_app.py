@@ -35,6 +35,8 @@ def test_curated_promoter_default_and_offline_controls(monkeypatch):
     assert not app.exception
     assert any(heading.value == "C/EBP evidence" for heading in app.subheader)
     assert any("Knockdown of either subunit" in card.value for card in app.markdown)
+    app.multiselect[0].select("STAT3").run()
+    app.multiselect[0].select("Glucocorticoid receptor").run()
     app.radio[0].set_value("Extended promoter").run()
     app.selectbox[0].set_value("stat3-chip").run()
     assert any(heading.value == "STAT3 evidence" for heading in app.subheader)
@@ -44,3 +46,20 @@ def test_curated_promoter_default_and_offline_controls(monkeypatch):
     app.selectbox[0].set_value("gr-chip").run()
     assert not app.exception
     assert any(heading.value == "Glucocorticoid receptor evidence" for heading in app.subheader)
+
+def test_shared_regulator_selection_updates_evidence_and_model():
+    app_path = Path(__file__).resolve().parents[1] / "app.py"
+    app = AppTest.from_file(str(app_path), default_timeout=25).run()
+    app.multiselect[0].unselect("C/EBP").select("STAT3").run()
+    assert not app.exception
+    assert not any("C/EBP" in option for option in app.selectbox[0].options)
+    assert any("STAT3" in option for option in app.selectbox[0].options)
+    assert set(app.dataframe[0].value["Regulator"]) == {"AP-1", "NF-κB", "STAT3"}
+    assert list(app.dataframe[1].value["Site"]) == ["AP-1", "NF-κB"]
+    assert any("Modeled neighboring pairs · None" in caption.value for caption in app.caption)
+    app.sidebar.radio[0].set_value("Cooperativity Model").run()
+    assert set(app.multiselect[0].value) == {"AP-1", "NF-κB", "STAT3"}
+    assert list(app.dataframe[0].value["Site"]) == ["AP-1", "NF-κB"]
+    app.multiselect[0].set_value([]).run()
+    assert not app.exception
+    assert any("Select AP-1" in info.value for info in app.info)

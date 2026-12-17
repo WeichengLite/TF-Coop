@@ -3,3 +3,11 @@ address = "127.0.0.1"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#59E8CF"
+backgroundColor = "#0A101B"
+secondaryBackgroundColor = "#142031"
+textColor = "#EBF4FF"
+font = "sans serif"

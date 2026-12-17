@@ -24,11 +24,23 @@ from tfcoop.evidence import (
 from tfcoop.hypotheses import EXPERIMENTS, hypotheses, prioritize
 from tfcoop.kinetics import simulate
 from tfcoop.models import FACTORS, PAIRS, equilibrium, factorial, fit_binding, fit_rates
-from tfcoop.promoter_view import show_promoter
+from tfcoop.promoter_view import bundled_promoter, show_promoter
+from tfcoop.regulator_workspace import (
+    regulator_picker,
+    show_evidence_graph,
+    show_nearest_neighbor,
+)
 from tfcoop.synthetic import ENERGIES, LOG_K, RATES, benchmark, datasets
+from tfcoop.workspace_style import style
 
 st.set_page_config(page_title="TF-Coop", layout="wide")
-st.sidebar.button("CXCL8 Promoter", on_click=st.session_state.update, kwargs={"analysis_page": None})
+style()
+st.sidebar.markdown(
+    '<div class="biotech-brand"><span class="biotech-mark">TF</span>'
+    '<div><strong>TF-Coop</strong><small>Regulatory genomics</small></div></div>',
+    unsafe_allow_html=True,
+)
+st.sidebar.button("CXCL8 Promoter", use_container_width=True, on_click=st.session_state.update, kwargs={"analysis_page": None})
 page = st.sidebar.radio("Research Tools", [
     "Project Overview", "Scientific Landscape", "Regulatory DNA Viewer", "Regulatory Knowledge Graph",
     "Cooperativity Model", "Regulatory Dynamics", "Hypothesis Comparison",
@@ -191,6 +203,10 @@ try:
                 if uploaded:
                     table(overlaps(region, hits, pd.read_csv(uploaded)))
     elif page == "Regulatory Knowledge Graph":
+        if gene == CONFIG["gene"]:
+            bundle = bundled_promoter()
+            show_evidence_graph(bundle, regulator_picker(bundle))
+            st.stop()
         st.caption(PUBLISHED)
         result = graph(claims)
         table([{"from": a, "to": b, **data} for a, b, data in result.edges(data=True)])
@@ -199,7 +215,16 @@ try:
         st.caption("Curated edges show their source assay context. The case study has no genotype-stratified edge estimates.")
     elif page == "Cooperativity Model":
         functional, binding, _ = datasets()
-        model = st.radio("Model", ["Factorial", "Thermodynamic"])
+        choices = ["Nearest-neighbor", "Factorial", "Thermodynamic"] if gene == CONFIG["gene"] else [
+            "Factorial", "Thermodynamic"
+        ]
+        model = st.radio("Model", choices, horizontal=True,
+                         help="Nearest-neighbor explores sequence-resolved sites. Thermodynamic fits the "
+                              "existing three-factor pairwise model to occupancy data.")
+        if model == "Nearest-neighbor":
+            bundle = bundled_promoter()
+            show_nearest_neighbor(bundle, regulator_picker(bundle))
+            st.stop()
         st.caption("Functional interactions quantify departure from the selected null scale. Occupancy data constrain physical binding models.")
         uploaded = st.file_uploader("Local experimental CSV", type="csv")
         st.caption(UNPUBLISHED if uploaded else SYNTHETIC)

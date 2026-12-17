@@ -14,7 +14,7 @@ tf-coop demo --output /tmp/tfcoop-demo
 python -m streamlit run app.py --server.headless true
 ```
 
-Open the dashboard at `http://127.0.0.1:8501`. It opens on the curated human CXCL8 promoter. Click a site or ChIP region to inspect its reference bases, assay context and source figure. Switch between the core and extended windows, or enable the offline JASPAR prediction overlay. The other dashboard pages are under **Research Tools**. Stop the server with Ctrl+C. The CLI writes the case study report, SQLite claims, graph, three synthetic CSVs, hypotheses, experiment priorities and benchmark metrics to the selected directory. The offline demo and dashboard example data require no API key or network access after installation.
+Open the dashboard at `http://127.0.0.1:8501`. It opens on the curated human CXCL8 promoter. Click a site or ChIP region to inspect its reference bases, assay context and source figure. Switch between the core and extended windows, or enable the offline JASPAR prediction overlay. Select or remove regulator families above the workspace to filter the promoter map and evidence graph and change the sequence-resolved sites used by Cooperativity. The other dashboard pages are under **Research Tools**. Stop the server with Ctrl+C. The CLI writes the case study report, SQLite claims, graph, three synthetic CSVs, hypotheses, experiment priorities and benchmark metrics to the selected directory. The offline demo and dashboard example data require no API key or network access after installation.
 
 The constraints pin the direct dependencies used in CI. See [development status](DEVELOPMENT_STATUS.md) for the tested environments, release checks, and current validation limits.
 

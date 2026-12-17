@@ -16,6 +16,12 @@ Reporter mutations and gene knockdowns have different experimental units. The C/
 
 AP-1, C/EBP and NF-κB are the sequence-resolved anchor sites. NFAT, NRF, STAT3 and GR have mapped ChIP amplicons. The STAT3 amplicon extends upstream of the core window. HIF-1, Oct-1 and CREB evidence is retained at gene level. SP1 was reviewed and excluded from the curated map because the reviewed reports did not establish a CXCL8-specific interval or perturbation. This release is a reviewed subset of the literature. [Core site reporter](https://doi.org/10.1371/journal.pone.0108957.g003) · [NFAT ChIP](https://doi.org/10.1016/j.molonc.2015.02.004) · [NRF ChIP](https://doi.org/10.1158/0008-5472.CAN-21-1446) · [STAT3 ChIP](https://pubmed.ncbi.nlm.nih.gov/14593105/) · [GR ChIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC1091745/)
 
+## Cooperativity scenarios
+
+The model enumerates binary occupancy states in genomic order and normalizes their weights by the partition function. Each site has a relative activity and intrinsic binding free energy. Occupied adjacent sites contribute a coupling free energy in kBT. The promoter is modeled as an open chain, following the occupancy-state approach of [Li et al. (2022)](https://doi.org/10.1002/pro.4424). Deselecting a site sets its activity to zero while retaining its position in the chain.
+
+The app compares the selected coupling with independent binding and displays occupancy by site, microstate, and number of occupied sites. The scenario uses editable energies and the three sequence-resolved promoter sites. The earlier occupancy-fitting workflow is available under Research Tools.
+
 ## Build and discovery
 
 Run from a source checkout with the package installed.

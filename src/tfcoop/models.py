@@ -147,3 +147,25 @@ def fit_rates(probabilities, expression):
         raise ValueError(f"State transcription rates are not identifiable (rank {rank}/8).")
     rates, _ = nnls(probabilities, expression)
     return rates, probabilities @ rates
+
+
+def nearest_neighbor(activities, binding_free_energies, coupling_free_energies):
+    """Enumerate binary occupancy on an ordered, open chain.
+
+    Energies are in kBT and activities are relative to a common standard state.
+    Set a site's activity to zero to block it while retaining its physical position.
+    """
+    activities = np.asarray(activities, dtype=float)
+    binding = np.asarray(binding_free_energies, dtype=float)
+    coupling = np.asarray(coupling_free_energies, dtype=float)
+    if (activities.ndim != 1 or not 1 <= len(activities) <= 16
+            or binding.shape != activities.shape or coupling.shape != (len(activities) - 1,)
+            or not np.isfinite(np.r_[activities, binding, coupling]).all() or (activities < 0).any()):
+        raise ValueError("Expected 1–16 ordered sites with matching finite activities and energies.")
+    states = np.array(list(product([0, 1], repeat=len(activities))))
+    log_activity = np.log(np.where(activities > 0, activities, 1))
+    adjacent_occupancy = states[:, :-1] * states[:, 1:]
+    log_weight = states @ (log_activity - binding) - adjacent_occupancy @ coupling
+    log_weight[np.any(states[:, activities == 0], axis=1)] = -np.inf
+    probabilities = np.exp(log_weight - logsumexp(log_weight))
+    return states, probabilities, probabilities @ states

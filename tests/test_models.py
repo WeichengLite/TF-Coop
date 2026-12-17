@@ -9,6 +9,7 @@ from tfcoop.models import (
     factorial,
     fit_binding,
     fit_rates,
+    nearest_neighbor,
 )
 from tfcoop.synthetic import ENERGIES, benchmark, datasets
 
@@ -64,3 +65,19 @@ def test_kinetics_constant_input_matches_analytic_solution():
     np.testing.assert_allclose(result["mature_rna"], 2 * (1 - np.exp(-time)), atol=1e-7)
     with pytest.raises(ValueError, match="increasing"):
         simulate([0, 0], [1, 1])
+
+def test_open_chain_weights_and_fixed_neighbors():
+    states, weights, marginal = nearest_neighbor([1, 1, 1], [0, 0, 0], [-np.log(2)] * 2)
+    expected = np.array([1, 1, 1, 2, 1, 1, 2, 4]) / 13
+    np.testing.assert_allclose(weights, expected)
+    np.testing.assert_allclose(marginal, expected @ states)
+
+    states, weights, marginal = nearest_neighbor([1, 0, 1], [0, 0, 0], [-np.log(2)] * 2)
+    np.testing.assert_allclose(weights, [0.25, 0.25, 0, 0, 0.25, 0.25, 0, 0])
+    np.testing.assert_allclose(marginal, [.5, 0, .5])
+
+
+def test_nearest_neighbor_single_site_activity_and_binding_energy():
+    _, probabilities, marginal = nearest_neighbor([2], [np.log(2)], [])
+    np.testing.assert_allclose(probabilities, [.5, .5])
+    np.testing.assert_allclose(marginal, [.5])
